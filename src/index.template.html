@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Amped</title>
+<style>/*BUILD:STYLE*/</style>
+</head>
+<body data-tab="diagram">
+
+<header class="hero">
+  <button type="button" id="menu-btn" class="hero-menu" aria-haspopup="menu" aria-label="Menu" title="Menu">
+    <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+  <div class="hero-brand">Amped</div>
+  <div id="now-showing" class="now-showing"></div>
+  <div class="hero-spacer"></div>
+  <div class="find-box">
+    <input type="search" id="find-input" class="form-control find-input" placeholder="Find in this view" aria-label="Find in this view" autocomplete="off" spellcheck="false" />
+    <span id="find-count" class="find-count" aria-live="polite"></span>
+    <button type="button" id="find-prev" class="find-nav" aria-label="Previous match" title="Previous match (Shift+Enter)" disabled>
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 8l4-4 4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" id="find-next" class="find-nav" aria-label="Next match" title="Next match (Enter)" disabled>
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <button type="button" id="stardog-btn" class="btn btn-default btn-small" title="Sign in to a Stardog server to bring a model in or publish this one">Connection…</button>
+  <button type="button" id="export-btn" class="btn btn-default btn-small" aria-haspopup="menu" title="Download this model as a diagram, a document, a dictionary or ontology text">Export ▾</button>
+</header>
+
+<div id="status-error" class="alert alert-danger" hidden></div>
+
+<main class="app">
+  <ul class="nav-tabs" role="tablist">
+    <li><a href="#" role="tab" data-tab="open">Open/New Model</a></li>
+    <li class="active"><a href="#" role="tab" data-tab="diagram">Diagram</a></li>
+    <li><a href="#" role="tab" data-tab="dictionary">Dictionary</a></li>
+    <li><a href="#" role="tab" data-tab="ontology">Ontology</a></li>
+  </ul>
+
+  <div class="tab-content">
+
+    <div class="tab-pane" id="tab-open">
+      <div class="open-card">
+        <div id="saved-session" class="saved-session" hidden></div>
+        <h4>Open a model</h4>
+        <p class="muted">Choose a diagram (.drawio), an ontology (.trig or .ttl, in OWL or SHACL style), a dictionary (.csv) or a whole project (.zip). You can also drop a file anywhere on this page.</p>
+        <div class="input-group">
+          <button type="button" id="open-file-btn" class="btn btn-default btn-file">Choose file…</button>
+          <input type="text" id="open-file-name" class="form-control" placeholder="No file selected" readonly />
+        </div>
+        <input type="file" id="open-file" accept=".drawio,.xml,.trig,.ttl,.csv,.zip" hidden />
+
+        <h4>Or create a new model</h4>
+        <div class="form-group">
+          <label for="new-model-name">Name</label>
+          <input type="text" id="new-model-name" class="form-control" value="my_model" placeholder="my_model" />
+        </div>
+        <button type="button" id="new-model-btn" class="btn btn-primary">Create new model</button>
+      </div>
+    </div>
+
+    <div class="tab-pane active" id="tab-diagram">
+      <div id="diagram-host" class="diagram-host"></div>
+      <div id="page-tabs" class="page-tabs" role="tablist" aria-label="Diagram pages"></div>
+    </div>
+
+    <div class="tab-pane" id="tab-dictionary">
+      <div id="dictionary-host" class="pane-scroll dt-wrap"></div>
+    </div>
+
+    <div class="tab-pane" id="tab-ontology">
+      <div class="pane-bar">
+        <div class="seg" role="group" aria-label="Ontology style">
+          <button type="button" data-mode="owl" title="Describe attributes and relationships with domain and range">OWL</button>
+          <button type="button" data-mode="shacl" title="Describe classes as node shapes and attributes and relationships as property shapes">SHACL</button>
+        </div>
+        <span class="pane-bar-spacer"></span>
+        <button type="button" id="onto-revert" class="btn btn-default btn-small" disabled>Discard edits</button>
+        <button type="button" id="onto-apply" class="btn btn-primary btn-small" disabled>Apply changes</button>
+      </div>
+      <div id="onto-status" class="alert" hidden></div>
+      <textarea id="trig-text" class="trig-text" spellcheck="false" aria-label="Ontology text" wrap="off"></textarea>
+    </div>
+
+  </div>
+</main>
+
+<script>/*BUILD:SCRIPT*/</script>
+</body>
+</html>
